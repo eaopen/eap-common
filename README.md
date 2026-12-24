@@ -747,3 +747,9 @@ eap:
 
 监控 starter 的 Servlet 过滤器复用最多 64 位的字母、数字、点、下划线或连字符请求号，缺失或格式无效时生成 UUID。应用可通过响应头 `X-Request-Id` 或请求期间的 MDC `request.id` 关联日志。
 受信下游的 HTTP 客户端可以调用 `RequestCorrelation.propagate(headers)` 透传当前请求号；已显式设置的请求头优先。
+
+### Redis Stream 手动确认订阅
+
+对于自行处理 MapRecord 和 ACK 的单活应用，可以在 MQ starter 中显式注册 StreamSupervisor Bean。传入独立的监听容器（不单独注册为 Bean）、消费组初始化方法和订阅列表。每个流使用一个独立的 PendingStreamListener。现有自动配置不变。
+
+应用就绪后，每个队列先初始化消费组并扫描一次 Pending，再读取新消息。暂时性读取异常退避 1 秒，失效订阅每 30 秒检查并重建。重建不会重复扫描 Pending。应用关闭时最多等待在途回调 15 秒。切换消费者前先停止旧实例，业务侧负责幂等、确认和异常核对。
