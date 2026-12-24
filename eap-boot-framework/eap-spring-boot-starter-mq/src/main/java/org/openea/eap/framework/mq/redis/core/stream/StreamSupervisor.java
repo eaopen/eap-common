@@ -54,7 +54,7 @@ public class StreamSupervisor implements ApplicationContextAware {
         if (closed || container.isRunning()) return;
         container.start();
         for (Queue queue : queues) {
-            monitor.scheduleWithFixedDelay(new Watch(queue), 0, 30, TimeUnit.SECONDS);
+            monitor.scheduleWithFixedDelay(new Watch(queue), 0, 2, TimeUnit.HOURS);
         }
     }
 
@@ -136,7 +136,7 @@ public class StreamSupervisor implements ApplicationContextAware {
                 }
                 log.info("Redis 订阅已注册 stream={}", queue.key());
             } catch (Exception e) {
-                log.error("Redis 订阅检查失败，30秒后重试 stream={}", queue.key(), e);
+                log.error("Redis 订阅检查失败，2 小时后重试 stream={}", queue.key(), e);
             }
         }
     }

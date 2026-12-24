@@ -1,6 +1,6 @@
 # 维护线 2.9.4
 
-- MQ Starter 新增可选 Redis Stream 订阅管理器。现有应用不会自动切换。接入时请核对手动确认、启动补偿及业务幂等性。
+- MQ Starter 新增可选 Redis Stream 订阅管理器。应用就绪后立即注册，随后每 2 小时检查订阅。现有应用不会自动切换。接入时请核对手动确认、启动补偿及业务幂等性。
 
 - Cloud BOM 保留 Fastjson 2 兼容路线，将 `com.alibaba:fastjson`、`fastjson2`、`fastjson2-extension` 统一为 2.0.58，避免 chatgpt 传递依赖把核心库选成 2.0.29。
 
