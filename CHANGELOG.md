@@ -1,4 +1,6 @@
-# 维护线 2.9.4-SNAPSHOT
+# 维护线 2.9.4
+
+- MQ Starter 新增可选 Redis Stream 订阅管理器。现有应用不会自动切换。接入时请核对手动确认、启动补偿及业务幂等性。
 
 - Cloud BOM 保留 Fastjson 2 兼容路线，将 `com.alibaba:fastjson`、`fastjson2`、`fastjson2-extension` 统一为 2.0.58，避免 chatgpt 传递依赖把核心库选成 2.0.29。
 
@@ -8,7 +10,7 @@
 
 - 在 `2.9.3.1` 正式发布后推进开发版本，保持 Java 17 / Spring Boot 3.5.16；不包含 Boot 4。
 - 承接 Jackson BOM 2.21.7、jsoup 1.23.2、Guava 33.7.2-jre，并显式覆盖 Cloud BOM 中的 Guava 版本。
-- 根 POM 与两个独立 BOM 的 `revision` 统一为 `2.9.4-SNAPSHOT`；不覆盖已发布制品。
+- 根 POM 与两个独立 BOM 的 `revision` 统一为 `2.9.4`；不覆盖已发布制品。
 
 # 更新日志（Changelog）
 

@@ -1,6 +1,6 @@
 # Open EAP
 
-`2.x` 是 Java 17 / Spring Boot 3.5.16 维护线，当前版本 `2.9.4-SNAPSHOT`；主干 3.x 开发位于 `dev`。分支、PR 和发布规则见 [分支与发布策略](doc/分支与发布策略.md)。
+`2.x` 是 Java 17 / Spring Boot 3.5.16 维护线，当前版本 `2.9.4`；主干 3.x 开发位于 `dev`。分支、PR 和发布规则见 [分支与发布策略](doc/分支与发布策略.md)。
 
 <div align="center">
 
