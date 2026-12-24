@@ -92,6 +92,9 @@ public class StreamSupervisor implements ApplicationContextAware {
         if (!begin()) return;
         try {
             queue.listener().onMessage(record);
+        } catch (Exception error) {
+            // 手动确认由业务负责。单条回调失败不应触发读取侧的取消订阅策略。
+            log.error("Redis 消息回调异常 stream={}, group={}, id={}", queue.key(), queue.group(), record.getId(), error);
         } finally {
             inFlight.arriveAndDeregister();
         }

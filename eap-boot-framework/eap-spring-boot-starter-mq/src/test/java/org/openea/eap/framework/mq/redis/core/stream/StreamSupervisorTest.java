@@ -5,6 +5,8 @@ import org.springframework.data.redis.connection.stream.MapRecord;
 import org.springframework.data.redis.stream.StreamMessageListenerContainer;
 import org.springframework.data.redis.stream.Subscription;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.data.redis.stream.StreamListener;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.event.ContextClosedEvent;
@@ -14,6 +16,29 @@ import java.util.List;
 import static org.mockito.Mockito.*;
 
 public class StreamSupervisorTest {
+    @Test
+    public void failedCallbackDoesNotCancelSubscriptionOrReplay() throws Exception {
+        var container = mock(StreamMessageListenerContainer.class);
+        var listener = mock(PendingStreamListener.class);
+        var queue = new StreamSupervisor.Queue("key", "group", "consumer", listener);
+        var supervisor = new StreamSupervisor(container, (key, group) -> {}, List.of(queue));
+        try {
+            supervisor.new Watch(queue).run();
+            var callback = ArgumentCaptor.forClass(StreamListener.class);
+            verify(container).register(any(), callback.capture());
+            var bad = mock(MapRecord.class);
+            var next = mock(MapRecord.class);
+            doThrow(new IllegalStateException("business failure")).when(listener).onMessage(bad);
+            callback.getValue().onMessage(bad);
+            callback.getValue().onMessage(next);
+            verify(listener).onMessage(bad);
+            verify(listener).onMessage(next);
+            verify(listener).recoverPending();
+        } finally {
+            supervisor.stop();
+        }
+    }
+
     @Test
     public void stoppedSubscriptionIsReplacedOnceWithoutReplayingPending() throws Exception {
         StreamMessageListenerContainer<String, MapRecord<String, Object, String>> container =
